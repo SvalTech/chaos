@@ -24,7 +24,16 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: { brand: { 50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95' } }
+                    colors: { brand: { 50: '#f5f3ff', 100: '#ede9fe', 200: '#ddd6fe', 300: '#c4b5fd', 400: '#a78bfa', 500: '#8b5cf6', 600: '#7c3aed', 700: '#6d28d9', 800: '#5b21b6', 900: '#4c1d95' } },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
                 }
             }
         }
@@ -33,173 +42,250 @@
         body {
             font-family: 'Inter', sans-serif;
         }
-
-        .prose h2 {
-            color: #fff;
-            font-weight: 900;
-            font-size: 1.5rem;
-            margin-top: 2.5rem;
-            margin-bottom: 1rem;
-            letter-spacing: -0.025em;
+        
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
         }
-
-        .prose h3 {
-            color: #f4f4f5;
-            font-weight: 700;
-            font-size: 1.25rem;
-            margin-top: 2rem;
-            margin-bottom: 0.75rem;
+        ::-webkit-scrollbar-track {
+            background: transparent;
         }
-
-        .prose p {
-            color: #a1a1aa;
-            line-height: 1.75;
-            margin-bottom: 1.25rem;
-            font-weight: 500;
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+            border-radius: 10px;
         }
-
-        .prose ul {
-            color: #a1a1aa;
-            list-style-type: disc;
-            padding-left: 1.5rem;
-            margin-bottom: 1.25rem;
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
         }
-
-        .prose li {
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-
-        .prose strong {
-            color: #e4e4e7;
-            font-weight: 700;
-        }
-
-        .prose a {
-            color: #a78bfa;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .prose a:hover {
-            color: #c4b5fd;
-            text-decoration: underline;
-        }
+        
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
     </style>
 <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 
 <body
-    class="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#09090b] text-zinc-800 dark:text-zinc-100 selection:bg-brand-500 selection:text-white transition-colors duration-500">
+    class="min-h-screen flex flex-col bg-zinc-50 dark:bg-[#09090b] text-zinc-800 dark:text-zinc-100 selection:bg-brand-500 selection:text-white transition-colors duration-500 relative overflow-x-hidden">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-zinc-500/10 dark:bg-zinc-500/5 blur-[120px] rounded-full"></div>
+        <div class="absolute bottom-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-brand-500/10 dark:bg-brand-500/5 blur-[120px] rounded-full"></div>
+    </div>
 
     <!-- Navigation -->
     <nav
-        class="relative z-50 px-6 py-6 border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/50 dark:bg-[#09090b]/50 backdrop-blur-xl sticky top-0">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
+        class="relative z-50 px-6 py-4 md:py-6 border-b border-zinc-200/50 dark:border-zinc-800/50 bg-white/60 dark:bg-[#09090b]/60 backdrop-blur-2xl sticky top-0 transition-all">
+        <div class="max-w-5xl mx-auto flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3 group cursor-pointer">
                 <div
-                    class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20 shrink-0">
+                    class="w-10 h-10 rounded-xl bg-brand-500 flex items-center justify-center text-white shadow-lg shadow-brand-500/20 shrink-0 group-hover:scale-105 transition-transform duration-300">
                     <i data-lucide="target" class="w-6 h-6"></i>
                 </div>
                 <div class="flex flex-col justify-center">
                     <h1
-                        class="text-xl font-black text-zinc-900 dark:text-white tracking-tight leading-none group-hover:text-brand-500 transition-colors">
+                        class="text-xl font-black text-zinc-900 dark:text-white tracking-tight leading-none group-hover:text-brand-500 transition-colors duration-300">
                         ChaosPrep</h1>
                     <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">by
                         sval.tech</span>
                 </div>
             </a>
             <a href="https://sval.tech/chaos"
-                class="px-5 py-2.5 bg-zinc-100 dark:bg-zinc-800 hover:bg-zinc-200 dark:hover:bg-zinc-700 rounded-xl font-bold text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-300 transition-all active:scale-95">
-                Back to App
+                class="px-5 py-2.5 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-brand-500 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 shadow-sm rounded-xl font-bold text-xs uppercase tracking-widest text-zinc-600 dark:text-zinc-300 transition-all duration-300 active:scale-95 flex items-center gap-2">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to App
             </a>
         </div>
     </nav>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-3xl mx-auto px-6 py-16 md:py-24 w-full">
-        <div class="mb-12">
+    <main class="flex-1 max-w-4xl mx-auto px-6 py-16 md:py-24 w-full relative z-10">
+        
+        <!-- Header Section -->
+        <div class="mb-16 text-center opacity-0 animate-fade-in-up">
             <div
-                class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-zinc-500/30 bg-zinc-500/10 mb-6">
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-500/30 bg-zinc-500/10 mb-8 backdrop-blur-md">
+                <i data-lucide="scale" class="w-4 h-4 text-zinc-600 dark:text-zinc-400"></i>
                 <span
-                    class="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-600 dark:text-zinc-400">Legal</span>
+                    class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600 dark:text-zinc-400">Legal Agreement</span>
             </div>
-            <h1 class="text-4xl md:text-5xl font-black text-zinc-900 dark:text-white tracking-tighter mb-4">Terms &
-                Conditions</h1>
-            <p class="text-sm font-bold text-zinc-500 uppercase tracking-widest">Last Updated: March 2026</p>
+            <h1 class="text-5xl md:text-7xl font-black text-zinc-900 dark:text-white tracking-tighter mb-6 bg-clip-text text-transparent bg-gradient-to-br from-zinc-900 to-zinc-500 dark:from-white dark:to-zinc-500">Terms & Conditions</h1>
+            <p class="text-lg font-medium text-zinc-500 dark:text-zinc-400 max-w-2xl mx-auto">
+                The rules of engagement. Please read these terms carefully before utilizing ChaosPrep to track and optimize your exam preparation.
+            </p>
+            <div class="mt-8 text-sm font-bold text-zinc-400 dark:text-zinc-500 uppercase tracking-widest flex items-center justify-center gap-2">
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+                Last Updated: May 2026
+            </div>
         </div>
 
-        <div class="prose">
-            <p>Welcome to ChaosPrep. By accessing or using our application, operated by sval.tech, you agree to comply
-                with and be bound by the following Terms and Conditions. Please read them carefully.</p>
+        <div class="space-y-8">
+            
+            <!-- Intro Card -->
+            <section class="opacity-0 animate-fade-in-up delay-100 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-zinc-500/30 transition-all duration-500 group relative overflow-hidden">
+                <div class="absolute -left-12 -bottom-12 w-40 h-40 bg-zinc-500/10 rounded-full blur-3xl group-hover:bg-zinc-500/20 transition-colors duration-500"></div>
+                <div class="relative z-10 text-zinc-600 dark:text-zinc-300 leading-relaxed font-medium text-lg">
+                    Welcome to <strong class="text-zinc-900 dark:text-white">ChaosPrep</strong>. By accessing, registering for, or using our application (operated by sval.tech), you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with any part of these terms, you are prohibited from using the platform.
+                </div>
+            </section>
 
-            <h2>1. Acceptance of Terms</h2>
-            <p>By registering for, accessing, or using ChaosPrep, you acknowledge that you have read, understood, and
-                agree to be bound by these Terms. If you do not agree with any part of these terms, you are prohibited
-                from using the application.</p>
+            <!-- Section 1 -->
+            <section class="opacity-0 animate-fade-in-up delay-200 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-brand-500/30 transition-all duration-500 group">
+                <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-500/10 dark:bg-brand-500/20 flex items-center justify-center text-brand-600 dark:text-brand-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shrink-0 shadow-inner">
+                        <i data-lucide="award" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tight">1. License & Intellectual Property</h2>
+                </div>
+                <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 font-medium">
+                    <p>ChaosPrep provides tools to help you manage your academic preparation.</p>
+                    <ul class="space-y-4 mt-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-500 mt-1 shrink-0"></i>
+                            <div>
+                                We grant you a limited, non-exclusive, non-transferable, and revocable license to use the application strictly for your personal, non-commercial exam preparation and study tracking.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="w-5 h-5 text-rose-500 mt-1 shrink-0"></i>
+                            <div>
+                                You may <strong>not</strong> copy, modify, distribute, sell, lease, reverse-engineer, or attempt to extract the source code of any part of our software, algorithms, or services without explicit written permission.
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="copyright" class="w-5 h-5 text-zinc-500 mt-1 shrink-0"></i>
+                            <div>
+                                All intellectual property rights, including the design, UI/UX, code, graphics, and trademarks (ChaosPrep, sval.tech), belong exclusively to the developers.
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </section>
 
-            <h2>2. License and Intellectual Property</h2>
-            <ul>
-                <li>We grant you a limited, non-exclusive, non-transferable, and revocable license to use the
-                    application for your personal, non-commercial exam preparation.</li>
-                <li>You may <strong>not</strong> copy, modify, distribute, sell, lease, reverse-engineer, or attempt to
-                    extract the source code of any part of our software or services.</li>
-                <li>All intellectual property rights, including design, code, graphics, and trademarks (ChaosPrep,
-                    sval.tech), belong exclusively to the developers.</li>
-            </ul>
+            <!-- Section 2 -->
+            <section class="opacity-0 animate-fade-in-up delay-300 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-emerald-500/30 transition-all duration-500 group">
+                <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 dark:bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shrink-0 shadow-inner">
+                        <i data-lucide="user-check" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tight">2. Accounts & Code of Conduct</h2>
+                </div>
+                <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 font-medium">
+                    <p>To utilize cloud syncing and the full suite of tracking tools, you must authenticate via a supported third-party provider (e.g., Google). You are fully responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your account.</p>
+                    <div class="bg-emerald-50 dark:bg-emerald-900/10 border border-emerald-200 dark:border-emerald-900/30 p-5 rounded-2xl mt-6">
+                        <strong class="text-emerald-800 dark:text-emerald-300 block mb-2 font-bold">Community & Peer Features</strong>
+                        <p class="text-emerald-700/80 dark:text-emerald-400/80 text-sm">
+                            If you use the "Accountability Squad" or "Peer" feature, you agree not to use the platform to upload, post, or transmit any custom display names, profiles, or tasks that are offensive, harmful, defamatory, or violate any laws. We reserve the right to suspend or terminate accounts that abuse these social features.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
-            <h2>3. User Accounts & Responsibilities</h2>
-            <p>To use our tracking features, you must authenticate via a third-party provider (Google). You are
-                responsible for maintaining the confidentiality of your account credentials and for all activities that
-                occur under your account.</p>
-            <p>You agree not to use the platform (including the Squad feature and Custom Profiles) to upload, post, or
-                transmit any content that is offensive, harmful, defamatory, or violates any laws. We reserve the right
-                to suspend or terminate accounts that violate these rules.</p>
+            <!-- Section 3 -->
+            <section class="opacity-0 animate-fade-in-up delay-100 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-rose-200/50 dark:border-rose-900/30 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-rose-500/50 transition-all duration-500 group relative overflow-hidden">
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-rose-500/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8 relative z-10">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-500/10 dark:bg-rose-500/20 flex items-center justify-center text-rose-600 dark:text-rose-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shrink-0 shadow-inner">
+                        <i data-lucide="alert-triangle" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tight">3. No Guarantee of Exam Results</h2>
+                </div>
+                <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 font-medium relative z-10">
+                    <p class="text-lg">ChaosPrep is exclusively a productivity, logging, and tracking tool designed to assist students preparing for highly competitive exams such as JEE, NEET, and UPSC.</p>
+                    <p class="font-bold text-zinc-900 dark:text-white bg-rose-50 dark:bg-rose-500/10 p-4 rounded-xl border border-rose-200 dark:border-rose-500/20">
+                        We DO NOT guarantee any specific exam outcomes, ranks, percentiles, or scores.
+                    </p>
+                    <p>
+                        Your academic success depends entirely on your own rigorous effort, the quality of your study material, and your execution on the day of the exam. The analytics, "Reality Check" tools, and projections provided within the app are strictly for motivational, organizational, and self-reflection purposes only. They are not academic endorsements or promises of success.
+                    </p>
+                </div>
+            </section>
 
-            <h2>4. No Guarantee of Exam Results</h2>
-            <p>ChaosPrep is a productivity and tracking tool designed to assist students preparing for competitive exams
-                (such as JEE and NEET). <strong>We do not guarantee any specific exam outcomes, ranks, or
-                    scores.</strong> Your academic success depends entirely on your own effort, study material, and
-                execution. The analytics and "Reality Check" tools provided are for motivational and organizational
-                purposes only.</p>
+            <!-- Section 4 -->
+            <section class="opacity-0 animate-fade-in-up delay-200 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-amber-500/30 transition-all duration-500 group">
+                <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/10 dark:bg-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shrink-0 shadow-inner">
+                        <i data-lucide="zap-off" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tight">4. Service Availability & Modification</h2>
+                </div>
+                <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 font-medium">
+                    <p>While we obsess over uptime and strive to keep ChaosPrep online and fully functional at all times, we do not guarantee uninterrupted or completely error-free service.</p>
+                    <p>We reserve the right to modify, suspend, or permanently discontinue any part of the application (including specific features, UI elements, or backend integrations) at any time, with or without prior notice. We are not liable to you or to any third party for any modification, price change, suspension, or discontinuance of the service.</p>
+                </div>
+            </section>
 
-            <h2>5. Service Availability and Modifications</h2>
-            <p>We strive to keep ChaosPrep online and fully functional, but we do not guarantee uninterrupted service.
-                We reserve the right to modify, suspend, or discontinue any part of the application at any time, with or
-                without notice.</p>
+            <!-- Section 5 -->
+            <section class="opacity-0 animate-fade-in-up delay-300 p-8 md:p-10 bg-white/60 dark:bg-[#18181b]/60 backdrop-blur-2xl border border-zinc-200/80 dark:border-zinc-800 rounded-[2rem] shadow-sm hover:shadow-lg hover:border-zinc-500/50 transition-all duration-500 group">
+                <div class="flex flex-col md:flex-row md:items-center gap-4 md:gap-6 mb-8">
+                    <div class="w-14 h-14 rounded-2xl bg-zinc-500/10 dark:bg-zinc-500/20 flex items-center justify-center text-zinc-600 dark:text-zinc-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300 shrink-0 shadow-inner">
+                        <i data-lucide="scale-3d" class="w-7 h-7"></i>
+                    </div>
+                    <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tight">5. Limitation of Liability & Governing Law</h2>
+                </div>
+                <div class="text-zinc-600 dark:text-zinc-400 leading-relaxed space-y-4 font-medium">
+                    <p>To the maximum extent permitted by applicable law, sval.tech and the developers of ChaosPrep shall not be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use the application. This includes, but is not limited to, loss of data, corrupted study logs, missed academic deadlines, or exam failures.</p>
+                    
+                    <div class="mt-6 pt-6 border-t border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white block mb-2">Governing Law</strong>
+                        <p class="text-sm">These terms shall be governed by and construed in accordance with the laws of India. Any disputes arising out of or directly related to these terms or your use of the application will be subject to the exclusive jurisdiction of the competent courts located in India.</p>
+                    </div>
+                </div>
+            </section>
 
-            <h2>6. Limitation of Liability</h2>
-            <p>To the maximum extent permitted by law, sval.tech and the developers of ChaosPrep shall not be liable for
-                any direct, indirect, incidental, or consequential damages resulting from the use or inability to use
-                the application, including but not limited to loss of data, missed deadlines, or exam failures.</p>
+            <!-- Contact Section -->
+            <section class="opacity-0 animate-fade-in-up delay-100 p-8 md:p-12 bg-gradient-to-br from-zinc-200 to-zinc-100 dark:from-zinc-800/50 dark:to-zinc-900 backdrop-blur-3xl border border-zinc-300/50 dark:border-zinc-700/50 rounded-[2.5rem] shadow-lg text-center mt-12 relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-black text-zinc-900 dark:text-white tracking-tight mb-4">Legal Inquiries</h2>
+                    <p class="text-zinc-600 dark:text-zinc-400 font-medium mb-8 max-w-lg mx-auto">
+                        If you have any questions about these Terms and Conditions or require further clarification on our policies, please don't hesitate to reach out.
+                    </p>
+                    <a href="mailto:support@sval.tech" class="inline-flex items-center gap-3 px-8 py-4 bg-brand-500 hover:bg-brand-600 text-white rounded-full font-black text-sm uppercase tracking-widest shadow-xl shadow-brand-500/20 hover:scale-105 hover:shadow-brand-500/40 transition-all duration-300">
+                        <i data-lucide="gavel" class="w-5 h-5"></i> Contact Legal
+                    </a>
+                </div>
+            </section>
 
-            <h2>7. Governing Law</h2>
-            <p>These terms shall be governed by and construed in accordance with the laws of India. Any disputes arising
-                out of or related to these terms will be subject to the exclusive jurisdiction of the courts located in
-                India.</p>
-
-            <h2>8. Contact Information</h2>
-            <p>If you have any questions about these Terms, please contact us at:<br>
-                <a href="mailto:support@sval.tech">support@sval.tech</a>
-            </p>
         </div>
     </main>
 
     <!-- Footer -->
     <footer
-        class="max-w-4xl mx-auto px-6 py-10 w-full border-t border-zinc-200/50 dark:border-zinc-800/50 flex flex-col md:flex-row justify-between items-center gap-4">
-        <div class="text-[10px] font-bold text-zinc-500 tracking-widest uppercase">
-            © 2026 SVAL.TECH — ALL RIGHTS RESERVED
+        class="relative z-10 max-w-5xl mx-auto px-6 py-12 w-full border-t border-zinc-200/50 dark:border-zinc-800/50 flex flex-col md:flex-row justify-between items-center gap-6 mt-12">
+        <div class="flex items-center gap-3">
+            <img src="logo.png" alt="Logo" class="w-6 h-6 grayscale opacity-50">
+            <div class="text-[10px] font-black text-zinc-500 tracking-widest uppercase">
+                © 2026 SVAL.TECH — ALL RIGHTS RESERVED
+            </div>
         </div>
         <div class="flex items-center gap-8">
-            <a href="termsandconditions.html"
-                class="text-[10px] font-bold text-brand-600 dark:text-brand-400 transition-colors uppercase tracking-widest">Terms</a>
-            <a href="privacypolicy.html"
-                class="text-[10px] font-bold text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors uppercase tracking-widest">Privacy</a>
+            <a href="/chaos/termsandconditions"
+                class="text-xs font-bold text-brand-600 dark:text-brand-400 transition-colors uppercase tracking-widest flex items-center gap-1.5">
+                Terms <div class="w-1.5 h-1.5 rounded-full bg-brand-500 animate-pulse"></div>
+            </a>
+            <a href="/chaos/privacypolicy"
+                class="text-xs font-bold text-zinc-400 hover:text-brand-500 dark:hover:text-brand-400 transition-colors uppercase tracking-widest flex items-center gap-1.5 group">
+                Privacy <i data-lucide="arrow-up-right" class="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+            </a>
         </div>
     </footer>
 
     <script>
+        // Initialize Icons
         lucide.createIcons();
+        
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.animate-fade-in-up').forEach(el => {
+            el.style.animationPlayState = 'paused';
+            observer.observe(el);
+        });
     </script>
 </body>
 
