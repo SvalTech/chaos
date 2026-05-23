@@ -81,8 +81,8 @@
     <script defer="" src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script defer="" src="https://cdnjs.cloudflare.com/ajax/libs/odometer.js/0.4.8/odometer.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/odometer.js/0.4.8/themes/odometer-theme-minimal.min.css" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-Cs-E0mkr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/main-Dyn-NFDi.css">
+  <script type="module" crossorigin src="./assets/main-Ds0-JyR7.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-CH8wKwO5.css">
 <script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
 
 <body
@@ -368,11 +368,23 @@
                 </div>
             </section>
 
-            <footer>
-                <span class="footer-copy">© 2026 ChaosPrep by sval.tech | Created by Shaurya Pratap Singh</span>
-                <div class="footer-links">
-                    <a href="/chaos/privacypolicy">Privacy</a>
-                    <a href="/chaos/termsandconditions">Terms</a>
+            <footer class="mt-32 border-t border-zinc-200/50 dark:border-zinc-800/50 py-16 md:py-24 px-6 lg:px-8 w-full bg-zinc-50/50 dark:bg-[#09090b]/50">
+                <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="flex flex-col items-center md:items-start gap-3">
+                        <div class="flex items-center gap-2.5 opacity-80 hover:opacity-100 transition-opacity">
+                            <img src="logo.png" alt="ChaosPrep" class="w-7 h-7 rounded-lg object-contain shadow-sm">
+                            <span class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter">ChaosPrep</span>
+                        </div>
+                        <span class="text-[11px] font-medium text-zinc-500 dark:text-zinc-500">© 2026 by sval.tech | Created by Shaurya Pratap Singh</span>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center justify-center gap-6 md:gap-8 text-[11px] font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">
+                        <a href="/chaos/privacypolicy" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Privacy</a>
+                        <a href="/chaos/termsandconditions" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors">Terms</a>
+                        <a href="https://discord.gg/mKXPpSY6Dz" target="_blank" class="hover:text-brand-500 dark:hover:text-brand-400 transition-colors flex items-center gap-1.5">
+                            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> Discord
+                        </a>
+                    </div>
                 </div>
             </footer>
         </div>
@@ -687,69 +699,83 @@
 
         <div class="view-section hidden flex-1 flex flex-col h-full overflow-hidden" id="view-container-weekly">
             <div class="flex-1 overflow-y-auto custom-scrollbar no-scrollbar relative">
-
-                <div
-                    class="sticky top-0 z-30 glass px-4 md:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/50 dark:border-zinc-800/50 w-full">
-                    <div>
-                        <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tighter">
-                            Targets</h2>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 bg-white/80 dark:bg-[#18181b]/80 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-zinc-200 dark:border-zinc-700 self-start md:self-auto">
-                        <button
-                            class="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors active:scale-95 text-zinc-600 dark:text-zinc-400"
-                            onclick="changeWeek(-1)"><i class="w-4 h-4" data-lucide="chevron-left"></i></button>
-                        <div class="text-center min-w-[120px]">
-                            <div class="text-[9px] font-bold text-zinc-400 uppercase tracking-widest mb-0.5">Week Of
-                            </div>
-                            <div class="text-xs font-bold text-zinc-800 dark:text-zinc-200" id="weekly-date-range">--
-                            </div>
+                <div class="sticky top-0 z-30 glass px-4 md:px-8 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-zinc-200/50 dark:border-zinc-800/50 w-full">
+                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                        <h2 class="text-2xl md:text-3xl font-black text-zinc-900 dark:text-white tracking-tighter">Targets</h2>
+                        <div class="flex gap-1.5 bg-zinc-100 dark:bg-zinc-800/50 p-1.5 rounded-xl shadow-inner-light dark:shadow-inner-dark">
+                            <button id="tab-targets-weekly" onclick="switchTargetTimeframe('weekly')" class="px-4 py-1.5 text-xs font-bold rounded-lg transition-all bg-white dark:bg-zinc-800 shadow-sm text-brand-600 dark:text-brand-400">Weekly</button>
+                            <button id="tab-targets-long-term" onclick="switchTargetTimeframe('long-term')" class="px-4 py-1.5 text-xs font-bold rounded-lg transition-all text-zinc-500 dark:text-zinc-400 hover:bg-zinc-200/50">Long Term</button>
                         </div>
-                        <button
-                            class="p-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-xl transition-colors active:scale-95 text-zinc-600 dark:text-zinc-400"
-                            onclick="changeWeek(1)"><i class="w-4 h-4" data-lucide="chevron-right"></i></button>
                     </div>
+                    <button onclick="openAddTargetModal()" class="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-6 py-2 rounded-xl font-bold shadow-md active:scale-95 transition-transform text-sm self-start md:self-auto flex items-center gap-2">
+                        <i data-lucide="plus" class="w-4 h-4"></i> Add Target
+                    </button>
                 </div>
-                <div class="p-4 md:p-8 pb-32 max-w-3xl mx-auto space-y-6">
-
-                    <div
-                        class="glass-card p-6 md:p-8 rounded-[2rem] flex items-center justify-between relative overflow-hidden">
-                        <div
-                            class="absolute inset-0 bg-gradient-to-r from-brand-500/5 to-transparent pointer-events-none">
-                        </div>
+                
+                <div class="p-4 md:p-8 pb-32 max-w-7xl mx-auto space-y-6">
+                    <div class="glass-card p-6 md:p-8 rounded-[2rem] flex items-center justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-500/5 to-transparent pointer-events-none"></div>
                         <div class="relative z-10">
-                            <div class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Weekly
-                                Completion</div>
-                            <div class="text-5xl md:text-6xl font-black text-zinc-900 dark:text-white tracking-tighter"
-                                id="weekly-progress-text">
-                                0%</div>
-                            <p class="text-xs font-medium text-zinc-500 mt-2 bg-zinc-100 dark:bg-zinc-800/50 inline-block px-2.5 py-1 rounded-md"
-                                id="weekly-count-text">0/0 Completed</p>
+                            <div class="text-xs font-bold text-zinc-500 uppercase tracking-widest mb-2">Completion Progress</div>
+                            <div class="text-5xl md:text-6xl font-black text-zinc-900 dark:text-white tracking-tighter" id="weekly-progress-text">0%</div>
+                            <p class="text-xs font-medium text-zinc-500 mt-2 bg-zinc-100 dark:bg-zinc-800/50 inline-block px-2.5 py-1 rounded-md" id="weekly-count-text">0/0 Completed</p>
                         </div>
                         <div class="w-24 h-24 md:w-32 md:h-32 relative">
-
                             <svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
-                                <circle class="text-zinc-100 dark:text-zinc-800" cx="50" cy="50" fill="transparent"
-                                    r="40" stroke="currentColor" stroke-width="8"></circle>
-                                <circle class="text-brand-500 transition-all duration-1000 ease-out" cx="50" cy="50"
-                                    fill="transparent" id="weekly-ring" r="40" stroke="currentColor"
-                                    stroke-dasharray="251.3" stroke-dashoffset="251.3" stroke-linecap="round"
-                                    stroke-width="8"></circle>
+                                <circle class="text-zinc-100 dark:text-zinc-800" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-width="8"></circle>
+                                <circle class="text-brand-500 transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" id="weekly-ring" r="40" stroke="currentColor" stroke-dasharray="251.3" stroke-dashoffset="251.3" stroke-linecap="round" stroke-width="8"></circle>
                             </svg>
                         </div>
                     </div>
 
-                    <div
-                        class="flex gap-2 bg-white dark:bg-[#18181b] p-2 rounded-2xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm">
-                        <input
-                            class="flex-1 bg-transparent border-none px-4 py-3 text-sm focus:outline-none dark:text-white font-medium placeholder:text-zinc-400"
-                            id="target-input" placeholder="e.g. Master Electrostatics concepts..." type="text" />
-                        <button
-                            class="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 px-6 rounded-xl font-bold shadow-md active:scale-95 transition-transform"
-                            onclick="addWeeklyTarget()">Add</button>
+                    <div id="srs-due-banner" class="hidden glass-card border-rose-200 dark:border-rose-900/50 bg-rose-50/50 dark:bg-rose-900/10 p-4 md:p-5 rounded-2xl flex items-center justify-between shadow-sm transition-all duration-500 transform">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-rose-100 dark:bg-rose-500/20 text-rose-500 p-2.5 rounded-xl">
+                                <i data-lucide="bell-ring" class="w-5 h-5 animate-pulse"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-rose-700 dark:text-rose-400 tracking-tight">Reviews Due Today</h4>
+                                <p class="text-xs font-medium text-rose-600/80 dark:text-rose-400/80 mt-0.5" id="srs-due-text">You have targets waiting in your To Do list.</p>
+                            </div>
+                        </div>
                     </div>
 
-                    <div class="space-y-3 pb-10" id="weekly-list"></div>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 relative">
+                        <!-- To Do -->
+                        <div class="flex flex-col glass-card rounded-[2rem] p-4 md:p-5 min-h-[450px]">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-sm font-black uppercase tracking-widest text-zinc-500 dark:text-zinc-400">To Do</h3>
+                                <span class="text-xs font-bold bg-zinc-200/50 dark:bg-zinc-800 px-2.5 py-0.5 rounded-full text-zinc-500 dark:text-zinc-400 shadow-sm" id="count-todo">0</span>
+                            </div>
+                            <div id="kanban-col-todo" class="flex-1 flex flex-col gap-3.5 min-h-[100px] rounded-2xl transition-all duration-300 -mx-1 p-1"></div>
+                        </div>
+                        
+                        <!-- In Progress -->
+                        <div class="flex flex-col glass-card rounded-[2rem] p-4 md:p-5 min-h-[450px]">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-sm font-black uppercase tracking-widest text-amber-500">In Progress</h3>
+                                <span class="text-xs font-bold bg-amber-100 dark:bg-amber-900/30 px-2.5 py-0.5 rounded-full text-amber-600 dark:text-amber-500 shadow-sm" id="count-inprogress">0</span>
+                            </div>
+                            <div id="kanban-col-inprogress" class="flex-1 flex flex-col gap-3.5 min-h-[100px] rounded-2xl transition-all duration-300 -mx-1 p-1"></div>
+                        </div>
+                        
+                        <!-- Done -->
+                        <div class="flex flex-col glass-card rounded-[2rem] p-4 md:p-5 min-h-[450px]">
+                            <div class="flex items-center justify-between mb-4 px-2">
+                                <h3 class="text-sm font-black uppercase tracking-widest text-emerald-500">Done</h3>
+                                <span class="text-xs font-bold bg-emerald-100 dark:bg-emerald-900/30 px-2.5 py-0.5 rounded-full text-emerald-600 dark:text-emerald-500 shadow-sm" id="count-done">0</span>
+                            </div>
+                            <div id="kanban-col-done" class="flex-1 flex flex-col gap-3.5 min-h-[100px] rounded-2xl transition-all duration-300 -mx-1 p-1"></div>
+                        </div>
+
+                        <div id="kanban-empty-state" class="hidden absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none">
+                            <div class="bg-white/80 dark:bg-[#18181b]/80 backdrop-blur-md p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800 shadow-sm text-center">
+                                <i data-lucide="target" class="w-12 h-12 mx-auto text-zinc-300 mb-4"></i>
+                                <h3 class="text-lg font-bold text-zinc-900 dark:text-white">No targets found</h3>
+                                <p class="text-sm text-zinc-500 mt-1">Set a new target to get started.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1346,11 +1372,23 @@
                                     Syllabus Progress</h3>
                                 <div id="overall-progress-data"></div>
                                 <div class="mt-8 pt-6 border-t border-zinc-200/50 dark:border-zinc-800/50">
-                                    <div class="relative mb-4">
-                                        <input
-                                            class="w-full pl-10 p-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-900 dark:text-white placeholder-zinc-500 text-sm focus:ring-2 focus:ring-brand-500/50 outline-none transition-all font-medium border border-transparent dark:border-zinc-700/50"
-                                            id="syllabus-search" placeholder="Search chapters..." type="text" />
-                                        <i class="w-4 h-4 absolute left-4 top-4 text-zinc-400" data-lucide="search"></i>
+                                    <div class="flex flex-col gap-3 mb-4">
+                                        <div class="relative">
+                                            <input
+                                                class="w-full pl-10 p-3.5 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-900 dark:text-white placeholder-zinc-500 text-sm focus:ring-2 focus:ring-brand-500/50 outline-none transition-all font-medium border border-transparent dark:border-zinc-700/50"
+                                                id="syllabus-search" placeholder="Search chapters..." type="text" />
+                                            <i class="w-4 h-4 absolute left-4 top-4 text-zinc-400" data-lucide="search"></i>
+                                        </div>
+                                        <div class="relative">
+                                            <select id="syllabus-filter" class="w-full pl-4 pr-10 p-3 rounded-2xl bg-zinc-100 dark:bg-zinc-800/50 text-zinc-900 dark:text-white text-sm focus:ring-2 focus:ring-brand-500/50 outline-none transition-all font-medium border border-transparent dark:border-zinc-700/50 appearance-none cursor-pointer">
+                                                <option class="bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white" value="all">All Statuses</option>
+                                                <option class="bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white" value="not-started">To Do</option>
+                                                <option class="bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white" value="in-progress">Doing</option>
+                                                <option class="bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white" value="completed">Done</option>
+                                                <option class="bg-white dark:bg-zinc-800 text-zinc-900 dark:text-white" value="mastered">Mastered</option>
+                                            </select>
+                                            <i class="w-4 h-4 absolute right-4 top-3.5 text-zinc-400 pointer-events-none" data-lucide="filter"></i>
+                                        </div>
                                     </div>
                                     <button
                                         class="w-full py-3 text-xs font-bold text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/20 rounded-xl transition-colors border border-transparent hover:border-rose-200 dark:hover:border-rose-800/50"
@@ -2914,6 +2952,135 @@
             </div>
         </div>
     </div>
+
+        <div class="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" id="add-target-modal">
+            <div class="absolute inset-0" onclick="closeAddTargetModal()"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[90%] md:max-w-md bg-white dark:bg-[#18181b] rounded-[2rem] shadow-2xl p-6 md:p-8 border border-zinc-200/80 dark:border-zinc-800 transition-all duration-300 scale-95 transform">
+                <h3 class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter mb-6">New Target</h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Target Description</label>
+                        <input type="text" id="new-target-text" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium" placeholder="e.g. Master Electrostatics" />
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative group">
+                            <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Timeframe</label>
+                            <select id="new-target-timeframe" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium appearance-none cursor-pointer">
+                                <option value="weekly" selected>Weekly</option>
+                                <option value="long-term">Long Term</option>
+                            </select>
+                            <i class="absolute right-3.5 bottom-3.5 w-4 h-4 text-zinc-400 pointer-events-none" data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="relative group">
+                            <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Type</label>
+                            <select id="new-target-type" onchange="window.toggleSpacedRepHelp?.()" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium appearance-none cursor-pointer">
+                                <option value="standard" selected>Standard</option>
+                                <option value="spaced">Spaced Repetition</option>
+                            </select>
+                            <i class="absolute right-3.5 bottom-3.5 w-4 h-4 text-zinc-400 pointer-events-none" data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div id="spaced-rep-help" class="hidden mt-2 p-4 rounded-xl bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-800/50">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="brain" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-zinc-900 dark:text-zinc-100 mb-1">Interval Method</h4>
+                                    <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                                        Choose how you want your review dates calculated:
+                                    </p>
+                                    <div class="relative group">
+                                        <select id="srs-method-select" onchange="window.updateSrsPreview?.()" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-zinc-100 font-medium appearance-none cursor-pointer text-zinc-900 shadow-sm">
+                                            <option value="standard" selected>Standard (1, 3, 7, 21, 30)</option>
+                                            <option value="fibonacci">Fibonacci (1, 2, 3, 5, 8, 13)</option>
+                                            <option value="supermemo">SuperMemo (1, 6, 14, 30, 60)</option>
+                                        </select>
+                                        <i class="absolute right-2.5 bottom-2.5 w-3 h-3 text-zinc-400 dark:text-zinc-500 pointer-events-none" data-lucide="chevron-down"></i>
+                                    </div>
+                                    <div id="srs-preview" class="flex flex-wrap gap-1.5 mt-3">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button id="btn-submit-target" onclick="submitNewTarget()" class="w-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold py-3.5 rounded-xl shadow-floating dark:shadow-white/10 transition-all active:scale-95 flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                            Add Target
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="fixed inset-0 z-[9999] bg-black/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" id="edit-target-modal">
+            <div class="absolute inset-0" onclick="closeEditTargetModal()"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[90%] md:max-w-md bg-white dark:bg-[#18181b] rounded-[2rem] shadow-2xl p-6 md:p-8 border border-zinc-200/80 dark:border-zinc-800 transition-all duration-300 scale-95 transform">
+                <h3 class="text-xl font-black text-zinc-900 dark:text-white tracking-tighter mb-6">Edit Target</h3>
+                
+                <div class="space-y-4">
+                    <input type="hidden" id="edit-target-id" />
+                    <div>
+                        <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Target Description</label>
+                        <input type="text" id="edit-target-text" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium" />
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="relative group">
+                            <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Timeframe</label>
+                            <select id="edit-target-timeframe" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium appearance-none cursor-pointer">
+                                <option value="weekly">Weekly</option>
+                                <option value="long-term">Long Term</option>
+                            </select>
+                            <i class="absolute right-3.5 bottom-3.5 w-4 h-4 text-zinc-400 pointer-events-none" data-lucide="chevron-down"></i>
+                        </div>
+                        <div class="relative group">
+                            <label class="block text-[10px] font-bold text-zinc-500 uppercase tracking-widest mb-1.5">Type</label>
+                            <select id="edit-target-type" onchange="window.toggleEditSpacedRepHelp?.()" class="w-full bg-zinc-50 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 rounded-xl px-4 py-3.5 text-sm focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-white transition-all shadow-inner-light dark:shadow-inner-dark font-medium appearance-none cursor-pointer">
+                                <option value="standard">Standard</option>
+                                <option value="spaced">Spaced Repetition</option>
+                            </select>
+                            <i class="absolute right-3.5 bottom-3.5 w-4 h-4 text-zinc-400 pointer-events-none" data-lucide="chevron-down"></i>
+                        </div>
+                    </div>
+
+                    <div id="edit-spaced-rep-help" class="hidden mt-2 p-4 rounded-xl bg-brand-50 dark:bg-brand-900/10 border border-brand-200 dark:border-brand-800/50">
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-start gap-3">
+                                <i data-lucide="brain" class="w-5 h-5 text-brand-500 shrink-0 mt-0.5"></i>
+                                <div>
+                                    <h4 class="text-xs font-bold text-zinc-900 dark:text-zinc-100 mb-1">Interval Method</h4>
+                                    <p class="text-[11px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                                        Choose how you want your review dates calculated:
+                                    </p>
+                                    <div class="relative group">
+                                        <select id="edit-srs-method-select" onchange="window.updateEditSrsPreview?.()" class="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800/80 rounded-lg px-3 py-2 text-xs focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 outline-none dark:text-zinc-100 font-medium appearance-none cursor-pointer text-zinc-900 shadow-sm">
+                                            <option value="standard" selected>Standard (1, 3, 7, 21, 30)</option>
+                                            <option value="fibonacci">Fibonacci (1, 2, 3, 5, 8, 13)</option>
+                                            <option value="supermemo">SuperMemo (1, 6, 14, 30, 60)</option>
+                                        </select>
+                                        <i class="absolute right-2.5 bottom-2.5 w-3 h-3 text-zinc-400 dark:text-zinc-500 pointer-events-none" data-lucide="chevron-down"></i>
+                                    </div>
+                                    <div id="edit-srs-preview" class="flex flex-wrap gap-1.5 mt-3">
+                                        <!-- Populated via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button id="btn-save-target" onclick="saveEditTarget()" class="w-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-bold py-3.5 rounded-xl shadow-floating dark:shadow-white/10 transition-all active:scale-95 flex items-center justify-center gap-2 hover:-translate-y-0.5">
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
     <div class="fixed inset-0 z-[160] flex items-center justify-center modal-backdrop hidden opacity-0 transition-opacity duration-300 px-4"
         id="edit-task-modal">
