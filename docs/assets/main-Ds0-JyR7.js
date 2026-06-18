@@ -630,10 +630,13 @@ ${u.map(f=>`[${f.role==="user"?"Student":"Kio"}]: ${f.content.slice(0,120)}`).jo
             <!-- Left: Identity -->
             <div class="flex flex-col items-center md:items-start gap-1.5 shrink-0">
                 <div class="flex items-center gap-2.5">
-                    <span class="text-sm font-black text-zinc-800 dark:text-zinc-200 tracking-tight">sval.tech/chaos</span>
+                    <span class="text-sm font-black text-zinc-800 dark:text-zinc-200 tracking-tight">ChaosPrep</span>
                 </div>
                 <div class="text-[10px] font-bold text-zinc-400 dark:text-zinc-500 tracking-widest uppercase">
-                    © 2026 sval.tech
+                    © 2026 ChaosPrep
+                </div>
+                <div class="mt-1 bg-gradient-to-r from-brand-500 to-rose-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-[0_0_15px_rgba(245,133,63,0.3)] animate-pulse border border-white/20">
+                    sval.tech/chaos ➔ chaosprep.in
                 </div>
             </div>
 
